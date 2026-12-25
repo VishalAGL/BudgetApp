@@ -11,7 +11,7 @@ sys.path.insert(0, str(ROOT))
 from server.portal import Portal
 
 ORIGIN = "https://budget.example.test"
-DATA = json.loads((ROOT / "web/data.json").read_text())
+DATA = json.loads((ROOT / "data.json").read_text())
 DEPT, PRODUCT, REGION, OWNER, CUSTOMER, MONTH, VOL, ASP, COST, UNIT, _ = DATA["rows"][0]
 SECOND = next(r for r in DATA["rows"] if r[0] == DEPT and r[3] and r[3] != OWNER)
 OTHER_DEPT = next(d for d in DATA["depts"] if d != DEPT)

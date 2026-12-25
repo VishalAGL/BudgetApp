@@ -39,15 +39,15 @@ bound to loopback. Keep this command for synthetic tests.
    403 for a signed-in identity outside the account map.
 2. Route all portal URLs through the WSGI app, including HTML, assets and
    `/data.json`. The app serves a minimal asset allowlist and filters data by
-   authenticated scope. Serving the `web/` directory with a separate static server
+   authenticated scope. Serving the repository root with a separate static server
    would bypass this design. The inherited Dockerfile is for synthetic preview only.
 3. Set these environment variables in the service configuration.
 
    | Setting | Value |
    | --- | --- |
    | `AIRLIFE_BUDGET_ORIGIN` | Exact HTTPS origin of the portal, with no route or trailing path |
-   | `AIRLIFE_BUDGET_DATA` | Absolute path to Finance's validated baseline JSON outside `web/` |
-   | `AIRLIFE_BUDGET_ACCOUNTS` | Absolute path to the account map outside `web/` |
+   | `AIRLIFE_BUDGET_DATA` | Absolute path to Finance's validated baseline JSON outside the repository |
+   | `AIRLIFE_BUDGET_ACCOUNTS` | Absolute path to the account map outside the repository |
    | `AIRLIFE_BUDGET_DB` | Absolute path to the SQLite file on a private, persistent local volume |
 
    Example account map with placeholders:

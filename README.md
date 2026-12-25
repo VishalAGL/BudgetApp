@@ -5,7 +5,7 @@ with consolidated (group-share) and gross operating views, allocation tracking, 
 Excel uploads with row-level validation, online entry, approvals and scenarios.
 
 > **All data in this package is synthetic.** No live budget figures, customers, employee names,
-> credentials or private links are included. Replace `web/data.json` with your own extract
+> credentials or private links are included. Replace `data.json` with your own extract
 > (schema in `docs/DATA_SCHEMA.md`) to run on real figures.
 
 ## Private portal build
@@ -22,7 +22,7 @@ Any static web server works — the page cannot be opened as a `file://` URL bec
 
 ```bash
 cd airlife-budget-dashboard
-python3 -m http.server 8080 --bind 127.0.0.1 -d web          # or: npm install && npm start
+python3 -m http.server 8080 --bind 127.0.0.1                  # or: npm install && npm start
 ```
 
 Open:
@@ -41,7 +41,7 @@ Try the workflow: as **owner**, go to *Excel Uploads*, upload
 
 Docker: `docker build -t airlife-budget . && docker run -p 8080:8080 airlife-budget`
 
-**Demo mode is not secure.** `web/local-adapter.js` keeps data in the browser and lets anyone
+**Demo mode is not secure.** `local-adapter.js` keeps data in the browser and lets anyone
 pick any role. Read `docs/FEATURES.md` and `docs/BACKEND.md` before hosting for real users.
 
 ## What is in the box
@@ -58,7 +58,7 @@ samples/
   sample_upload_valid.xlsx            passes validation
   sample_upload_with_errors.xlsx      one example of each row-level error
 tools/
-  make_sample_data.py         regenerates web/data.json (synthetic)
+  make_sample_data.py         regenerates data.json (synthetic)
   build_template.py           regenerates the Excel template from data.json
   make_sample_uploads.py      regenerates the sample uploads
 tests/
@@ -83,7 +83,7 @@ python3 tools/make_sample_data.py && python3 tools/build_template.py && python3 
 
 ```bash
 playwright install chromium
-python3 -m http.server 8080 --bind 127.0.0.1 -d web &
+python3 -m http.server 8080 --bind 127.0.0.1 &
 python3 tests/e2e_smoke.py http://localhost:8080/
 ```
 
@@ -91,10 +91,10 @@ Expected output ends with `ALL CHECKS PASSED`.
 
 ## Using your own data
 
-1. Produce `web/data.json` in the schema of `docs/DATA_SCHEMA.md` §1 (an ETL from ERP/MIS).
+1. Produce `data.json` in the schema of `docs/DATA_SCHEMA.md` §1 (an ETL from ERP/MIS).
 2. Set `org` (name, CEO, finance owner, due dates, milestones, margin guide).
 3. Run `python3 tools/build_template.py` so the template's dropdowns match your lists.
-4. Connect a backend (`docs/BACKEND.md`) and replace `web/local-adapter.js`.
+4. Connect a backend (`docs/BACKEND.md`) and replace `local-adapter.js`.
 
 ## Status of this export
 

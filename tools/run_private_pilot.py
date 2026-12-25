@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from server.portal import Portal
 
-DATA = json.loads((ROOT / "web/data.json").read_text())
+DATA = json.loads((ROOT / "data.json").read_text())
 division = DATA["depts"][0]
 owners = list(dict.fromkeys(row[3] for row in DATA["rows"] if row[0] == division and row[3]))
 accounts = {

@@ -1,12 +1,12 @@
 # Formulas and reconciliation
 
 Every figure on the dashboard comes from one central table of budget lines (`rows` in
-`web/data.json`, see `DATA_SCHEMA.md`). Nothing is typed in at a summary level: divisions,
+`data.json`, see `DATA_SCHEMA.md`). Nothing is typed in at a summary level: divisions,
 regions, owners and the company total are sums of lines, plus any top-down target that has not
 yet been assigned to lines.
 
 All amounts are in ₹. 1 Cr = 10,000,000. Months run April to March (index 0 = Apr).
-The sample figures below come from the synthetic `web/data.json` shipped in this package and
+The sample figures below come from the synthetic `data.json` shipped in this package and
 were read from the running dashboard, so they match what you see on screen.
 
 ## 1. Line revenue, cost and gross profit

@@ -5,7 +5,7 @@ with one example of each row-level error the dashboard reports.
 """
 import json, os, openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..')
-D = json.load(open(os.path.join(ROOT, 'web', 'data.json'), encoding='utf-8'))
+D = json.load(open(os.path.join(ROOT, 'data.json'), encoding='utf-8'))
 COLS = ['Financial Year', 'Department', 'Region', 'Employee / Owner', 'Customer', 'Product', 'Unit of Measure', 'Month', 'Planned Volume', 'Planned ASP',
         'Revenue Target', 'Cost per Unit', 'Expected Gross Profit', 'Comments']
 MONTHS = [f'{m}-{y}' for m, y in zip(['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar'], [2027] * 9 + [2028] * 3)]

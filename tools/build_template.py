@@ -1,4 +1,4 @@
-"""Build the Excel upload template from web/data.json (departments, regions, products, units, owners, customer master).
+"""Build the Excel upload template from data.json (departments, regions, products, units, owners, customer master).
 
     python tools/build_template.py
 """
@@ -8,7 +8,7 @@ from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.comments import Comment
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-D = json.load(open(os.path.join(HERE, '..', 'web', 'data.json'), encoding='utf-8'))
+D = json.load(open(os.path.join(HERE, '..', 'data.json'), encoding='utf-8'))
 F = 'Arial'
 wb = openpyxl.Workbook()
 ws = wb.active; ws.title = 'Budget input'
@@ -68,5 +68,5 @@ hw['A1'] = 'How to fill the budget template'; hw['A1'].font = Font(name=F, bold=
 for i, s in enumerate(steps, 3): hw[f'A{i}'] = s; hw[f'A{i}'].font = Font(name=F, size=11)
 hw.column_dimensions['A'].width = 120
 wb.active = 1
-wb.save(os.path.join(HERE, '..', 'web', 'AirLife_Budget_Input_Template_FY28.xlsx'))
+wb.save(os.path.join(HERE, '..', 'AirLife_Budget_Input_Template_FY28.xlsx'))
 print('ok')

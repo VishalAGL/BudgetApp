@@ -2,7 +2,7 @@
 
 The dashboard reads two kinds of data:
 
-1. **`web/data.json`** — the baseline: structure, budget lines, FY27 history and lookups.
+1. **`data.json`** — the baseline: structure, budget lines, FY27 history and lookups.
    Read-only at run time. Produce it from your systems (ERP/MIS extract, customer master, KAM
    list) with an ETL job; `tools/make_sample_data.py` shows the exact shape with synthetic values.
 2. **The shared store** — submissions, approvals, approved target changes and scenarios, written

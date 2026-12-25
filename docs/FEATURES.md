@@ -4,7 +4,7 @@ The page is plain HTML, CSS and JavaScript with no build step. All calculations 
 browser. It talks to the outside world through one small interface, `window.claude`, with
 three parts: `db` (shared documents with live updates), `user` (who is signed in and their role)
 and `downloads` (save a file). Inside Claude these are provided by the platform. In this package
-`web/local-adapter.js` provides them from the browser's localStorage, for a single-computer demo.
+`local-adapter.js` provides them from the browser's localStorage, for a single-computer demo.
 
 ## A. Works outside Claude as it is (static hosting, no backend)
 
@@ -20,7 +20,7 @@ and `downloads` (save a file). Inside Claude these are provided by the platform.
 | Online entry form with validation | |
 | Scenario simulator (what-if on targets) | Calculation only |
 | Excel template download | Needs the adapter's `downloads`, or a plain link to the `.xlsx` |
-| Charts, fonts, Excel reading | Bundled in `web/vendor/` — no internet needed |
+| Charts, fonts, Excel reading | Bundled in `vendor/` — no internet needed |
 
 ## B. Relies on Claude-specific capabilities (replaced by the local adapter for a demo)
 

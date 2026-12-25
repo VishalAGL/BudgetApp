@@ -1,7 +1,7 @@
 """End-to-end smoke test of the standalone build (local adapter + synthetic data).
 
     pip install playwright && playwright install chromium
-    python -m http.server 8080 -d web &        # from the package root
+    python -m http.server 8080 &                 # from the package root
     python tests/e2e_smoke.py http://localhost:8080/
 """
 import asyncio, json, os, sys

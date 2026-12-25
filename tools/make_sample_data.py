@@ -1,15 +1,15 @@
-"""Generate SYNTHETIC sample data for the AirLife budget dashboard (web/data.json).
+"""Generate SYNTHETIC sample data for the AirLife budget dashboard (data.json).
 
 Every name, customer and amount here is invented. The file has exactly the schema
 the dashboard reads (see docs/DATA_SCHEMA.md), so replacing it with your own
 extract is all that is needed to run on real figures.
 
-    python tools/make_sample_data.py            # writes web/data.json
+    python tools/make_sample_data.py            # writes data.json
 """
 import json, os, random
 
 random.seed(2027)
-OUT = os.path.join(os.path.dirname(__file__), '..', 'web', 'data.json')
+OUT = os.path.join(os.path.dirname(__file__), '..', 'data.json')
 FX = 90.0                      # ₹ per US$ (sample)
 MCF_PER_LOAD = 950
 SEASON = [0.90, 1.10, 1.05, 0.95, 1.00, 0.90, 0.85, 1.05, 0.95, 1.05, 1.10, 1.10]
