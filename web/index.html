@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirLife FY28 budget dashboard</title>
+<link rel="icon" href="data:,">
+<link href="vendor/inter/index.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#12223d;--ink2:#3d4b63;--mut:#6b778c;--line:#e3e7ee;--soft:#f1f3f7;--acc:#0f766e;--acc2:#e6f4f2;--blue:#2f5fb3;--ok:#15803d;--okbg:#e9f6ee;--warn:#b45309;--warnbg:#fdf3e4;--bad:#b91c1c;--badbg:#fdecec;--r:10px;--t:160ms}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.55 'Inter Variable',Inter,-apple-system,'Segoe UI',system-ui,sans-serif;font-feature-settings:'cv11','ss03';-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip}
+td.n,th.n,.n,.kpi .v,.anum b,.exa,.dm b,.mgrid b{font-variant-numeric:tabular-nums}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.018em}h1{font-size:22px}h2{font-size:17px}h3{font-size:15px}
+button,select,input,textarea{font:inherit;font-size:14px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mut{color:var(--mut)}.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}small,.sm{font-size:12.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.btn{min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 14px;font-weight:500;transition:background var(--t),border-color var(--t)}
+.btn:hover{background:var(--soft)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{background:#0c5f58}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.sm{min-height:32px;padding:3px 10px;font-size:13px}
+.inp{min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:1px 8px;border-radius:999px;background:var(--soft);color:var(--ink2);white-space:nowrap}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}.tag.acc{background:var(--acc2);color:var(--acc)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}th{font-size:12px;font-weight:600;color:var(--mut);background:#fbfcfd}td.n,th.n{text-align:right;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:#0f1f38;color:#c3cfdf;display:flex;flex-direction:column;padding:18px 12px 14px;gap:2px;z-index:30}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;color:#f6f8fb;padding:2px 10px 20px;white-space:nowrap;letter-spacing:-.01em}.brand i{width:24px;height:24px;border-radius:7px;background:#14b8a6;position:relative;flex:none}.brand i::after{content:"";position:absolute;inset:7px;border-radius:50%;border:2px solid #0f1f38}
+nav.nav{display:flex;flex-direction:column;gap:2px}
+nav.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:8px;color:#a9b7ca;text-decoration:none;font-weight:500;font-size:14px;transition:background 140ms,color 140ms;position:relative}
+nav.nav a:hover{background:rgba(255,255,255,.06);color:#fff}nav.nav a.on{background:rgba(20,184,166,.14);color:#fff}nav.nav a.on::before{content:"";position:absolute;left:-12px;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:#2dd4bf}
+nav.nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}nav.nav a.on svg{color:#5eead4}
+.bdg{margin-left:auto;font-style:normal;background:#f59e0b;color:#2b1a00;font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;line-height:18px}
+.who{margin-top:auto;font-size:12px;color:#8193ab;padding:10px;border-top:1px solid rgba(255,255,255,.08)}
+.top{position:sticky;top:0;z-index:20;background:rgba(247,248,250,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 28px;max-width:1320px;margin:0 auto}
+.dd{position:relative}.dd>button{display:flex;align-items:center;gap:8px;min-height:34px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px 4px 12px;font-size:13px;transition:border-color 140ms}.dd>button:hover{border-color:#c9d1dc}
+.dd>button span{color:var(--mut);font-size:12px}.dd>button b{font-weight:600}.dd>button::after{content:"";width:6px;height:6px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg) translateY(-2px);margin-left:2px;transition:transform 150ms}.dd.open>button::after{transform:rotate(225deg) translateY(-1px)}
+.dd ul{position:absolute;top:calc(100% + 4px);left:0;min-width:100%;max-height:340px;overflow:auto;list-style:none;margin:0;padding:4px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px rgba(18,34,61,.12);opacity:0;transform:translateY(-4px) scale(.98);transform-origin:top left;pointer-events:none;transition:opacity 120ms,transform 120ms;z-index:40}
+.dd.open ul{opacity:1;transform:none;pointer-events:auto}
+.dd li{padding:7px 10px;border-radius:6px;cursor:pointer;white-space:nowrap;font-size:13.5px}.dd li[aria-selected=true]{background:var(--acc2);color:var(--acc);font-weight:600}.dd li.hi{background:var(--soft)}
+.chip{font-size:12px;color:var(--mut);margin-left:auto}
+main{max-width:1320px;margin:0 auto;padding:22px 28px 64px}
+section.page{display:none}section.page.on{display:block;animation:pg 160ms ease-out}
+@keyframes pg{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.note{background:var(--warnbg);border:1px solid #f3dcb8;color:#7a4a06;border-radius:8px;padding:9px 12px;font-size:13px;margin-bottom:14px}.note.info{background:var(--acc2);border-color:#c9e6e2;color:#0c5049}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{height:auto;flex-direction:row;align-items:center;padding:8px 10px;overflow-x:auto;gap:4px}.brand{padding:0 8px 0 2px}.brand span{display:none}nav.nav{flex-direction:row;flex:none}nav.nav a{padding:8px 10px;white-space:nowrap;flex:none}.brand,.side{flex:none}nav.nav a.on::before{display:none}.who{display:none}.top{position:static}.bar2,main{padding-left:14px;padding-right:14px}}
+</style>
+<div class="app">
+<aside class="side"><div class="brand"><i></i><span>AirLife Budget</span></div>
+ <nav class="nav" id="nav" aria-label="Sections"><a href="#overview" data-p="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Overview</span></a><a href="#explorer" data-p="explorer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6M4 12h6M4 19h6"/><path d="M14 5h6M14 12h6M14 19h6"/><path d="M10 5v14"/></svg><span>Budget Explorer</span></a><a href="#inputs" data-p="inputs"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/></svg><span>Employee Inputs</span></a><a href="#upload" data-p="upload"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 17v-6M9.5 13.5L12 11l2.5 2.5"/></svg><span>Excel Uploads</span></a><a href="#forecasts" data-p="forecasts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16"/><path d="M5 15l4-5 4 3 6-7"/></svg><span>Forecasts</span></a><a href="#review" data-p="review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12l2 2 4-4"/><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/></svg><span>Approvals</span><em class="bdg" id="navBadge" style="display:none"></em></a></nav>
+ <span class="who" id="who">Connecting…</span>
+</aside>
+<div class="mainwrap">
+<header class="top"><div class="bar2" id="filters"><span class="chip" id="filterNote"></span></div></header>
+<main>
+<div id="dbNote"></div>
+
+<style>
+#ov{--ease:cubic-bezier(.2,.7,.2,1)}
+.ovh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}.ovh h1{font-size:22px;letter-spacing:-.015em}
+.ovr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--mut)}.live i{width:7px;height:7px;border-radius:50%;background:#10b981}.live i.off{background:#94a0b4}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;padding:2px;background:#fff}.seg button{border:0;background:none;padding:4px 11px;font-size:12.5px;min-height:28px;color:var(--mut);border-radius:7px;transition:background 140ms,color 140ms}.seg button.on{background:#12223d;color:#fff;font-weight:600}
+.strip{display:flex;flex-wrap:wrap;gap:10px 36px;align-items:center;background:#12223d;color:#e7edf5;border-radius:12px;padding:13px 20px;margin-bottom:14px}
+.strip>div{display:flex;flex-direction:column;gap:1px}.strip .k{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8fa3bd;font-weight:600}.strip b{font-size:14px;font-weight:600}
+.strip .grow{flex:1;min-width:240px}
+.tl{position:relative;height:4px;border-radius:2px;background:rgba(255,255,255,.14);margin-top:8px;max-width:420px}.tl i{position:absolute;inset:0;border-radius:2px;background:#2dd4bf;transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}.tl i.go{transform:scaleX(var(--w))}
+.tl span{position:absolute;top:-3px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#12223d;border:2px solid #5d7190}.tl span.d{background:#2dd4bf;border-color:#2dd4bf}.tl span.c{background:#fff;border-color:#2dd4bf}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpi{display:flex;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 18px;text-align:left;cursor:pointer;transition:border-color 160ms,box-shadow 160ms,transform 160ms}
+.kpi:hover{border-color:#cdd5e0;box-shadow:0 6px 18px -10px rgba(18,34,61,.25);transform:translateY(-1px)}
+.kpi .l{font-size:12.5px;color:var(--mut);font-weight:500}.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.25}.kpi .d{font-size:12px;line-height:1.45}
+.pill{display:inline-block;font-size:11.5px;font-weight:600;padding:0 6px;border-radius:999px}.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.kpi .v{font-size:20px}.kpi{padding:12px 14px}}
+.ovg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:14px}@media(min-width:1080px){.ovg{grid-template-columns:minmax(0,.9fr) minmax(0,1.5fr)}}
+#ov .card{border-radius:12px}.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.abar{height:10px;border-radius:5px;background:#e6ebf1;overflow:hidden;margin:6px 0 12px}.abar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#0f766e,#14b8a6);transform-origin:left;transform:scaleX(0);transition:transform .6s var(--ease)}.abar i.go{transform:scaleX(var(--w))}
+.anum{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:12px}.anum>div{display:flex;flex-direction:column}.anum .k{font-size:12px;color:var(--mut)}.anum b{font-size:20px;letter-spacing:-.01em}.gapv{color:#b45309}
+table.rec{font-size:13px}table.rec th{background:none;font-size:11.5px;line-height:1.3;vertical-align:bottom}table.rec th span{font-weight:400}table.rec th.on{color:var(--ink)}table.rec td{padding:6px 10px}
+.recn{font-size:12px;color:var(--ok);margin:10px 0 0;line-height:1.45}.recn.bad{color:var(--bad)}
+.exl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}.exl li{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 2px;border-top:1px solid var(--line)}.exl li:first-child{border-top:0}
+.rk{width:22px;height:22px;border-radius:50%;background:var(--soft);color:var(--ink2);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}.ext b{font-weight:600;font-size:13.5px}.exa{font-weight:700;font-size:13.5px;white-space:nowrap}
+#exMore{border:0;background:none;color:var(--acc);font-weight:600;font-size:13px;padding:8px 0 0}
+.g2e{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}@media(min-width:1050px){.g2e{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.ch{height:300px;width:100%}.ch.tall{height:360px}
+.chartcard{margin-bottom:14px}
+.risks{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}.risks li{display:flex;gap:12px;align-items:flex-start;padding:9px 12px;border-radius:9px;background:#fbfcfd;border:1px solid var(--line);font-size:13.5px}.risks b{flex:none;min-width:70px}#chLine{height:340px}
+.ttools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ttools .inp{min-height:34px;width:250px;font-size:13.5px}
+table.ot{font-size:13.5px}table.ot th{background:#fff;position:sticky;top:0;z-index:1}table.ot td{padding:8px 10px;transition:background 120ms}
+table.ot tbody tr[data-od]{cursor:pointer}table.ot tbody tr[data-od]:hover td{background:#f8fafc}table.ot tr.sel td{background:#e8f5f3!important}
+.nmw{display:inline-flex;align-items:center;gap:6px}.tw,.tw0{width:22px;height:22px;flex:none}.tw{border:0;background:none;border-radius:5px;padding:3px;color:var(--mut);display:inline-flex}.tw:hover{background:var(--soft);color:var(--ink)}
+table.ot .tw.o{transform:none}.tw svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform 160ms var(--ease)}.tw.o svg{transform:rotate(90deg)}
+.cnt{font-size:11px;color:var(--mut);background:var(--soft);border-radius:999px;padding:0 6px}
+tr.l0 td{font-weight:700;background:#fbfcfd}tr.l1 .nmt{font-weight:600}tr.gap .nmt{color:#b45309;font-style:italic}
+.cp{display:inline-block;width:64px;height:6px;border-radius:3px;background:#e6ebf1;overflow:hidden;vertical-align:middle;margin-right:8px}.cp i{display:block;height:100%;border-radius:3px;transform-origin:left;transform:scaleX(var(--w));transition:transform .4s var(--ease)}.cp.g i{background:#0f766e}.cp.a i{background:#d9a441}.cp.r i{background:#d16b5f}
+table.ot tfoot td{font-size:13px;color:var(--ink2);background:#fbfcfd}table.ot tfoot tr.tot td{font-weight:700;color:var(--ink)}
+tr.in{animation:rin 170ms var(--ease) both}@keyframes rin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+tr.mo td{background:#fbfcfd}.mgrid{display:grid;grid-template-columns:repeat(12,minmax(64px,1fr));gap:4px}.mgrid div{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:11.5px}.mgrid div.off{opacity:.45}.mgrid span{color:var(--mut)}.mgrid b{font-size:12.5px}.mgrid em{font-style:normal;color:var(--mut);font-size:11px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:#fff;border-left:1px solid var(--line);box-shadow:-18px 0 40px -24px rgba(18,34,61,.35);z-index:60;overflow:auto;padding:20px 22px 28px;transform:translateX(104%);transition:transform 220ms var(--ease);visibility:hidden}
+.drawer.on{transform:none;visibility:visible}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.dh h2{font-size:19px;margin:2px 0}.crumb{font-size:12px;color:var(--mut)}.crumb i{font-style:normal;opacity:.6}
+.dm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.dm div{background:#f6f8fb;border-radius:9px;padding:9px 12px;display:flex;flex-direction:column}.dm span{font-size:11.5px;color:var(--mut)}.dm b{font-size:17px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px;margin:10px 0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:500}
+.drawer h3{font-size:13px;margin:14px 0 6px;color:var(--ink2)}.dk{list-style:none;margin:0;padding:0}.dk li{display:grid;grid-template-columns:minmax(0,1fr) 70px auto;gap:10px;align-items:center;padding:5px 0;font-size:13px}.dk button{border:0;background:none;padding:0;text-align:left;color:var(--blue);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flags{list-style:none;padding:0;margin:6px 0}.flags li{font-size:12.5px;color:var(--bad);padding:3px 0 3px 14px;position:relative}.flags li::before{content:"";position:absolute;left:2px;top:10px;width:5px;height:5px;border-radius:50%;background:var(--bad)}
+.da{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:700px){.exl li{grid-template-columns:24px minmax(0,1fr) auto}.exl li .btn{grid-column:2}.ttools .inp{width:100%}}
+</style>
+<section class="page" data-p="overview" id="ov">
+ <div class="ovh"><div><h1 id="ovTitle">Overview</h1><div class="mut sm" id="ovSub"></div></div>
+  <div class="ovr"><div class="seg" id="basisSeg" role="group" aria-label="Reporting basis"><button data-v="cons">Consolidated</button><button data-v="gross">Gross operating</button></div><span class="live" id="liveTag"></span></div></div>
+ <div class="strip" id="strip"></div>
+ <div class="kpis" id="kpis"></div>
+ <div class="ovg">
+  <div class="card" id="allocCard"></div>
+  <div class="card"><div class="hd"><h2>Needs your attention</h2><span class="mut sm" id="exSub"></span></div><ol class="exl" id="exList"></ol><button id="exMore" type="button"></button></div>
+ </div>
+ <div class="card chartcard"><div class="hd"><div><h2>Monthly revenue</h2><div class="mut sm" id="lnSub"></div></div><div class="seg" id="perSeg" role="group" aria-label="Period"><button data-v="m" class="on">Monthly</button><button data-v="q">Quarterly</button><button data-v="y">Annual</button></div></div><div class="ch" id="chLine"></div></div>
+ <div class="card" style="padding:0"><div class="hd" style="padding:16px 18px 6px"><div><h2>Budget tree</h2><div class="mut sm" id="otSub"></div></div>
+  <div class="ttools"><input class="inp" id="oq" placeholder="Search division, region, owner, customer" aria-label="Search the budget tree"><div class="seg" id="depthSeg" role="group" aria-label="Expand to level"><button data-v="1">Division</button><button data-v="2">Region</button><button data-v="3">Owner</button><button data-v="4">Customer</button></div><button class="btn sm" id="otCol">Collapse all</button></div></div>
+  <div class="scroll" style="max-height:640px;overflow:auto"><table class="ot" id="otree"></table></div></div>
+ <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Budget line details"></aside>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}@media(min-width:1180px){.ex.withp{grid-template-columns:minmax(0,1fr) 380px}}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;margin:4px 0 10px}.crumbs button{border:0;background:none;color:var(--blue);padding:2px 4px;border-radius:4px}.crumbs button:last-child{color:var(--ink);font-weight:600}.crumbs i{color:var(--mut);font-style:normal}
+#tree td{padding:7px 10px;font-size:13.5px}#tree td:nth-child(6){white-space:nowrap}#tree tr{transition:background var(--t)}#tree tbody tr:hover{background:#fafbfc}
+#tree tr.sel{background:var(--acc2)!important}#tree tr.br td:first-child{box-shadow:inset 3px 0 0 var(--acc)}
+#tree tr.new{animation:rowin 160ms ease-out}@keyframes rowin{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.tw{width:22px;height:22px;border:0;background:none;color:var(--mut);border-radius:4px;transition:transform var(--t)}.tw.o{transform:rotate(90deg)}
+.nm{border:0;background:none;padding:0;text-align:left;color:var(--ink);font-weight:500}.nm:hover{color:var(--acc)}
+tr.l0 td{font-weight:700}tr.l1 .nm{font-weight:600}tr.ua td{color:var(--bad);font-style:italic}tr.ua .nm{color:var(--bad)}tr.mo td{color:var(--ink2);font-size:13px}
+.pbar{height:6px;background:var(--soft);border-radius:3px;width:70px;display:inline-block;vertical-align:middle;margin-left:6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--acc)}
+.panel{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 140px);overflow:auto;animation:slide 180ms ease-out}@keyframes slide{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:10px 0}.kv dt{color:var(--mut)}.kv dd{margin:0;text-align:right;font-weight:500}
+.flags{list-style:none;padding:0;margin:8px 0}.flags li{font-size:12.5px;color:var(--bad);padding:4px 0 4px 14px;position:relative}.flags li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--bad)}
+</style>
+<section class="page" data-p="explorer">
+ <div class="hd"><div><h1>Budget Explorer</h1><div class="mut sm">Company → division → product → region → owner → customer → month. Every parent equals the sum of its children; red rows are unallocated.</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input class="inp" id="q" placeholder="Search customer, owner, region…" style="width:240px" aria-label="Search the budget tree"><button class="btn" id="expAll">Expand all</button><button class="btn" id="colAll">Collapse all</button><div class="seg" id="exView"><button data-v="tree" class="on">Tree</button><button data-v="map">Treemap</button></div></div></div>
+ <div class="crumbs" id="crumbs"></div>
+ <div class="ex" id="exWrap">
+  <div class="card" style="padding:0">
+   <div class="scroll" id="treeBox"><table id="tree"></table></div>
+   <div id="mapBox" style="display:none;padding:14px"><div class="ch" style="height:560px" id="chMap"></div></div>
+  </div>
+  <aside class="card panel" id="panel" style="display:none"></aside>
+ </div>
+</section>
+
+<style>
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 12px}.form label{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut)}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;margin-top:10px}.months label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:2px}.months input{width:100%;text-align:right}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px;counter-reset:s}.steps div{flex:1 1 120px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12.5px;background:#fff;color:var(--mut);position:relative}.steps div b{display:block;color:var(--ink);font-size:13px}.steps div.on{border-color:var(--acc);background:var(--acc2)}.steps div.done{border-color:#b8dcc6}.steps div.done b::after{content:" ✓";color:var(--ok)}
+.portal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:6px}.pcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;transition:border-color 160ms,box-shadow 160ms,transform 160ms}.pcard:hover{border-color:#9fd3cc;box-shadow:0 8px 20px -12px rgba(15,118,110,.4);transform:translateY(-1px)}.pcard.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.pcard b{font-size:15.5px}.pcard>span:last-child{font-size:13px;color:var(--mut);line-height:1.45}.pi{width:36px;height:36px;border-radius:9px;background:var(--acc2);color:var(--acc);display:flex;align-items:center;justify-content:center;margin-bottom:4px}.pi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.flow{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:12px 0 6px}.flow li{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px}.flow li span{width:20px;height:20px;border-radius:50%;background:var(--soft);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}.flow li.done{color:var(--ok)}.flow li.done span{background:var(--okbg)}.flow li.cur{color:var(--ink);border-color:var(--acc)}.flow li.cur span{background:var(--acc);color:#fff}
+.reveal{animation:pg 200ms ease-out}
+.drop{display:block;cursor:pointer;border:1.5px dashed #c4ccd8;border-radius:10px;padding:28px;text-align:center;background:#fbfcfd;transition:border-color var(--t),background var(--t)}.drop.over{border-color:var(--acc);background:var(--acc2)}
+</style>
+<section class="page" data-p="inputs">
+ <div class="hd"><div><h1>Employee Inputs</h1><div class="mut sm">Plan your own lines. Your submission is private to you and the approvers, and changes the approved budget only after approval.</div></div></div>
+ <div id="inputsBody"></div>
+</section>
+
+<section class="page" data-p="upload">
+ <div class="hd"><div><h1>Excel Uploads</h1><div class="mut sm">Download the template, fill it, upload, check, preview and submit. Approved figures update the dashboard only after a manager approves them.</div></div></div>
+ <div class="steps" id="steps"></div>
+ <div id="upBody"></div>
+</section>
+
+<section class="page" data-p="forecasts">
+ <div class="hd"><div><h1>Forecasts</h1><div class="mut sm" id="fcSub"></div></div></div>
+ <div class="card" style="margin-bottom:16px"><div class="hd"><h2>FY 2026-27: budget, actual and latest estimate by division</h2><span class="mut sm">₹ Cr</span></div><div class="scroll" id="fcTable"></div></div>
+ <div class="g2e">
+  <div class="card"><div class="hd"><h2>Budget change: FY27 estimate → FY28 target</h2><span class="mut sm">click a bar to drill</span></div><div class="ch tall" id="chWater"></div></div>
+  <div class="card"><div class="hd"><h2>FY28 target by region and product</h2></div><div class="ch tall" id="chReg"></div></div>
+ </div>
+ <div class="g2e" style="margin-top:16px"><div class="card"><div class="hd"><h2>Revenue by division</h2><span class="mut sm">stacked by product · click to drill</span></div><div class="ch" id="chDiv" style="height:320px"></div></div><div class="card"><div class="hd"><h2 id="ownTitle">By owner</h2><span class="mut sm" id="ownSub"></span></div><div class="ch" id="chOwn" style="height:320px"></div></div></div>
+ <div class="card" style="margin-top:16px"><div class="hd"><h2>Monthly trend by division</h2><div class="seg" id="perSeg2"><button data-v="m" class="on">Monthly</button><button data-v="q">Quarterly</button><button data-v="y">Yearly</button></div></div><div class="ch" id="chTrend"></div></div>
+</section>
+
+<style>
+.sub{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}.sub button{flex:none;border:0;background:none;padding:9px 12px;color:var(--mut);font-weight:500;border-bottom:2px solid transparent}.sub button.on{color:var(--ink);border-color:var(--acc)}
+.cmp td.up{color:var(--ok)}.cmp td.dn{color:var(--bad)}
+.hist{list-style:none;padding:0;margin:8px 0;font-size:12.5px}.hist li{padding:4px 0;border-bottom:1px dashed var(--line)}
+.prog{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;width:120px;display:inline-block;vertical-align:middle}.prog i{display:block;height:100%;background:var(--acc)}
+</style>
+<section class="page" data-p="review">
+ <div class="hd"><div><h1>Approvals</h1><div class="mut sm">Submissions waiting for approval, scenarios, variance actions and checks.</div></div></div>
+ <div class="sub" id="revTabs"></div>
+ <div id="revBody"></div>
+</section>
+</main>
+</div></div>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="local-adapter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

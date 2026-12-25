@@ -1,0 +1,15 @@
+{
+  "name": "airlife-budget-dashboard",
+  "version": "4.0.0",
+  "private": true,
+  "description": "AirLife FY28 budget dashboard — static web app (synthetic sample data)",
+  "scripts": {
+    "start": "http-server web -p 8080 -c-1",
+    "sample-data": "python3 tools/make_sample_data.py && python3 tools/build_template.py && python3 tools/make_sample_uploads.py",
+    "test": "python3 tests/e2e_smoke.py http://localhost:8080/"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "bundledDependencies-note": "Runtime libraries are vendored in web/vendor: echarts 5.5.0 (Apache-2.0), xlsx/SheetJS CE 0.18.5 (Apache-2.0), Inter variable font 5.1.0 (OFL-1.1)."
+}
